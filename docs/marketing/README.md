@@ -4,6 +4,7 @@ Capturas geradas a partir da aplicação real com Playwright em `1600 × 1000` (
 
 - As telas de **Visão geral**, **Knowledge Space**, **Projetos** e **Memórias** usam o workspace **Demonstração · Code Nexus** (23 memórias e 4 projetos sintéticos).
 - As telas de **Integrações** e **Aparência** usam **My Aether Space**, com 12 provedores locais conectados.
+- O catálogo marca 14 entradas locais como conectadas porque `llama.cpp` e `TabbyAPI` compartilham endpoint com `LocalAI` e `Text generation web UI`; o workspace mantém 12 registros.
 - Nenhuma chave, token ou dado pessoal aparece nas imagens.
 
 ## Arquivos
@@ -17,7 +18,7 @@ Capturas geradas a partir da aplicação real com Playwright em `1600 × 1000` (
 | `overview-light.png` | Claro | Dashboard com métricas e memórias recentes |
 | `overview-dark.png` | Escuro | Comparação de temas |
 | `integrations-page.png` | Claro | Provedores de IA conectados no workspace |
-| `integrations-catalog.png` | Claro | Catálogo com 40 opções e 14 locais conectados |
+| `integrations-catalog.png` | Claro | Catálogo com 40 opções e conexões locais marcadas |
 | `integrations-providers.png` | Claro | Grade completa dos 12 provedores do workspace |
 | `integrations-dark.png` | Escuro | Integrações no tema escuro |
 | `appearance-light.png` | Claro | Preferências de tema, desempenho e movimento |

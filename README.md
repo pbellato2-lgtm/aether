@@ -54,7 +54,7 @@ O viewer 3D é navegável: arraste para orbitar, use scroll para zoom, clique pa
       <p align="center"><sub>Provedores do workspace</sub></p>
     </td>
     <td width="50%">
-      <img src="docs/marketing/integrations-catalog.png" alt="Catálogo com 40 opções de provedores e 14 locais conectados" />
+      <img src="docs/marketing/integrations-catalog.png" alt="Catálogo com 40 opções de provedores e conexões locais marcadas" />
       <p align="center"><sub>Catálogo de provedores</sub></p>
     </td>
   </tr>
