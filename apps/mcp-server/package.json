@@ -1,0 +1,15 @@
+{
+  "name": "@aether/mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "aether-mcp": "dist/index.js"
+  },
+  "dependencies": {
+    "@aether/mcp": "*",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "dotenv": "^18.0.10"
+  }
+}

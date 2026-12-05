@@ -1,0 +1,511 @@
+/* ==========================================================================
+   Overlays — modals, command palette, popovers, toasts
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--overlay);
+  backdrop-filter: blur(6px);
+  animation: aether-backdrop-in 0.18s var(--ease);
+}
+
+@keyframes aether-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 560px);
+  max-height: min(88dvh, 900px);
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  animation: aether-modal-in 0.22s var(--ease);
+}
+
+@keyframes aether-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-sm {
+  width: min(100%, 430px);
+}
+
+.modal-md {
+  width: min(100%, 560px);
+}
+
+.modal-lg {
+  width: min(100%, 740px);
+}
+
+.modal-xl {
+  width: min(100%, 980px);
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-head h2 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.modal-head p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.modal-head .icon-button {
+  margin: -4px -5px 0 0;
+}
+
+.modal-title-with-badge {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.modal-body {
+  flex: 1;
+  min-height: 0;
+  padding: 18px 20px;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 13px 20px;
+  background: color-mix(in srgb, var(--panel-alt) 55%, transparent);
+  border-top: 1px solid var(--border);
+}
+
+.modal-footer-hint {
+  margin-right: auto;
+  color: var(--faint);
+  font-size: 11px;
+}
+
+.modal-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Drawer variant ---------------------------------------------------------- */
+
+.modal-backdrop-drawer {
+  align-items: stretch;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.modal-panel-drawer {
+  width: min(720px, 100vw);
+  max-height: 100dvh;
+  height: 100dvh;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  animation: aether-drawer-in 0.26s var(--ease);
+}
+
+.modal-panel-drawer .modal-head {
+  padding: 20px 24px 16px;
+}
+
+.modal-panel-drawer .modal-body {
+  padding: 20px 24px;
+}
+
+.modal-panel-drawer .modal-footer {
+  padding: 14px 24px;
+}
+
+@keyframes aether-drawer-in {
+  from {
+    opacity: 0.5;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Command palette
+   -------------------------------------------------------------------------- */
+
+.command-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 18px 18px;
+  background: var(--overlay);
+  backdrop-filter: blur(7px);
+  animation: aether-backdrop-in 0.16s var(--ease);
+}
+
+.command-panel {
+  width: min(100%, 570px);
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  animation: aether-modal-in 0.2s var(--ease);
+}
+
+.command-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  height: 51px;
+  border-bottom: 1px solid var(--border);
+}
+
+.command-input > svg {
+  flex: none;
+  color: var(--faint);
+}
+
+.command-input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  color: var(--text);
+  font-size: 14px;
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+.command-input input::placeholder {
+  color: var(--faint);
+}
+
+.command-input kbd {
+  flex: none;
+}
+
+.command-list {
+  max-height: min(48vh, 380px);
+  padding: 6px;
+  overflow-y: auto;
+}
+
+.command-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 10px;
+  color: var(--text-soft);
+  font-size: 13px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+}
+
+.command-item:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.command-item em {
+  color: var(--faint);
+  font-size: 10.5px;
+  font-style: normal;
+}
+
+.command-empty {
+  padding: 22px 12px;
+  color: var(--faint);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.command-footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 14px;
+  color: var(--faint);
+  font-size: 10.5px;
+  background: var(--panel-alt);
+  border-top: 1px solid var(--border);
+}
+
+.command-footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* --------------------------------------------------------------------------
+   User menu
+   -------------------------------------------------------------------------- */
+
+.user-menu {
+  position: relative;
+}
+
+.user-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 230px;
+  padding: 3px 5px 3px 3px;
+  color: var(--text-soft);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: background 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+
+.user-trigger:hover {
+  background: var(--hover);
+  border-color: var(--border);
+}
+
+.user-trigger-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+}
+
+.user-trigger-copy strong {
+  overflow: hidden;
+  font-size: 11.5px;
+  font-weight: 560;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-trigger-copy span {
+  overflow: hidden;
+  color: var(--faint);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-trigger > svg {
+  flex: none;
+  color: var(--faint);
+}
+
+.user-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  width: 238px;
+  padding: 5px;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  animation: aether-modal-in 0.16s var(--ease);
+}
+
+.user-popover-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 8px 10px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.user-popover-head > div {
+  min-width: 0;
+}
+
+.user-popover-head strong,
+.user-popover-head span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-popover-head strong {
+  font-size: 12px;
+  font-weight: 570;
+}
+
+.user-popover-head div span {
+  color: var(--faint);
+  font-size: 10.5px;
+}
+
+.user-popover > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 9px;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+}
+
+.user-popover > button:hover {
+  background: var(--hover);
+}
+
+.user-popover > button.is-danger {
+  color: var(--danger);
+}
+
+.user-popover > button.is-danger:hover {
+  background: var(--danger-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Toasts
+   -------------------------------------------------------------------------- */
+
+.toast-viewport {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 11px 11px 13px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(14px);
+  pointer-events: auto;
+  animation: aether-toast-in 0.26s var(--ease);
+}
+
+@keyframes aether-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-marker {
+  flex: none;
+  width: 3px;
+  align-self: stretch;
+  min-height: 28px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.toast-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.toast-body strong {
+  font-size: 12.5px;
+  font-weight: 590;
+}
+
+.toast-body span {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.toast-close {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--faint);
+  font-size: 15px;
+  line-height: 1;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+}
+
+.toast-close:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.toast-success .toast-marker {
+  background: var(--success);
+}
+
+.toast-error .toast-marker {
+  background: var(--danger);
+}
+
+.toast-info .toast-marker {
+  background: var(--accent);
+}

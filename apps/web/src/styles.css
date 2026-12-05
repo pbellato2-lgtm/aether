@@ -1,0 +1,11 @@
+@import "./styles/base.css";
+@import "./styles/components.css";
+@import "./styles/overlays.css";
+@import "./styles/tables.css";
+@import "./styles/pages.css";
+@import "./styles/memory.css";
+@import "./styles/pages-extra.css";
+@import "./styles/responsive.css";
+@import "./styles/celestial.css";
+@import "./styles/observatory.css";
+@import "./styles/premium.css";

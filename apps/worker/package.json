@@ -1,0 +1,13 @@
+{
+  "name": "@aether/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@aether/core": "*",
+    "@aether/db": "*",
+    "@aether/providers": "*",
+    "dotenv": "^18.0.10"
+  }
+}
